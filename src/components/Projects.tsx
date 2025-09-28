@@ -8,8 +8,8 @@ interface Props {
 export default function Projects({ ref }: Props) {
   return (
     <div ref={ref} className="mt-10 space-y-5">
-      <h2 className="font-medium text-4xl">My Work</h2>
-      <div className="grid grid-cols-2 gap-4">
+      <h2 className="font-medium md:text-4xl text-3xl">My Work</h2>
+      <div className="grid md:grid-cols-2 grid-cols-1 gap-4">
         {projects.map((project, index) => (
           <div
             className="border border-neutral-200 rounded-2xl"
@@ -36,8 +36,10 @@ export default function Projects({ ref }: Props) {
               transition={{ duration: 0.6 }}
               viewport={{ once: true, margin: "-20px" }}
             >
-              <h3 className="text-2xl font-medium">{project.title}</h3>
-              <p className="text-xl text-neutral-600 line-clamp-3">{project.description}</p>
+              <h3 className="md:text-2xl text-xl font-medium">{project.title}</h3>
+              <p className="md:text-xl text-lg text-neutral-600 line-clamp-3">
+                {project.description}
+              </p>
             </motion.div>
           </div>
         ))}

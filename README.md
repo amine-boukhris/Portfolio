@@ -1,0 +1,9 @@
+- [] skills section
+- [] spoken langauges section
+- [] footer, reuse the old one
+- [] custom cursor with magnetic effect
+- [] project dialog
+- [] animated gradient light background
+- [] video with some animations
+- [] github contribution graph
+- [] hire me section

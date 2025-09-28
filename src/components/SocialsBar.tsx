@@ -7,30 +7,37 @@ export default function SocialsBar() {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <motion.div
-      className="fixed top-1/2 -translate-y-1/2 left-16 w-28 h-80 flex justify-center items-center p-5 z-10 "
-      animate={{ padding: isHovered ? "0px" : "20px" }}
-      transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 40 }}
-    >
+    <>
       <motion.div
-        className=" border border-neutral-400 rounded-2xl flex flex-col items-center justify-center gap-6 size-full bg-white"
-        onHoverStart={() => setIsHovered(true)}
-        onHoverEnd={() => setIsHovered(false)}
+        className="fixed top-1/2 -translate-y-1/2 left-16 w-28 h-80 hidden xl:flex justify-center items-center p-5 z-10"
+        animate={{ padding: isHovered ? "0px" : "20px" }}
+        transition={{ duration: 0.2, type: "spring", stiffness: 400, damping: 40 }}
       >
-        {icons.map((item, index) => (
-          <StickyIcon
-            key={`${index}-${item.name}`}
-            name={item.name}
-            icon={item.icon}
-            link={item.link}
-          />
-        ))}
+        <motion.div
+          className=" border border-neutral-400 rounded-2xl flex flex-col items-center justify-center gap-6 size-full bg-white"
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
+        >
+          {icons.map((item, index) => (
+            <StickyIcon
+              key={`${index}-${item.name}`}
+              name={item.name}
+              icon={item.icon}
+              link={item.link}
+            />
+          ))}
+        </motion.div>
       </motion.div>
-    </motion.div>
+      <div className="fixed z-30 border-t border-neutral-300 rounded-t-2xl bottom-0 left-0 right-0 md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-2 md:rounded-2xl md:shadow-sm md:px-3 xl:hidden bg-white flex justify-center items-center gap-6 py-2 shadow-neutral-400 shadow-lg">
+        {icons.map((item, index) => (
+          <Icon key={`${index}-${item.name}`} name={item.name} icon={item.icon} link={item.link} />
+        ))}
+      </div>
+    </>
   );
 }
 
-interface StickyIconProps {
+interface IconProps {
   name: string;
   icon: {
     dark: string;
@@ -38,7 +45,15 @@ interface StickyIconProps {
   };
   link: string;
 }
-function StickyIcon({ name, icon, link }: StickyIconProps) {
+function Icon({ icon, link }: IconProps) {
+  return (
+    <a href={link} target="_blank" className="px-5 py-3 rounded-xl origin-center relative">
+      <img src={icon.light} className="size-6 relative z-20" />
+    </a>
+  );
+}
+
+function StickyIcon({ icon, link }: IconProps) {
   const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef<HTMLAnchorElement | null>(null);
 

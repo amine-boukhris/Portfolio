@@ -37,7 +37,7 @@ export const icons = [
       light: iconInstagram,
       dark: iconInstagramNegative,
     },
-    link: "",
+    link: "https://www.instagram.com/boukhris_amine_/",
   },
   {
     name: "Github",
@@ -53,7 +53,7 @@ export const icons = [
       light: iconDribbble,
       dark: iconDribbbleNegative,
     },
-    link: "",
+    link: "https://dribbble.com/amine_boukhris",
   },
 ];
 

@@ -8,9 +8,9 @@ interface Props {
 export default function Education({ ref }: Props) {
   return (
     <div className="mt-10 space-y-5" ref={ref}>
-      <h2 className="font-medium text-4xl">Education</h2>
+      <h2 className="font-medium md:text-4xl text-3xl">Education</h2>
 
-      <div className="flex gap-5 relative">
+      <div className="flex flex-col md:flex-row gap-5 relative">
         <img src={uniLogo} alt="University logo" className="w-44" />
         <div>
           <h3 className="font-medium text-2xl">Marie and Louis Pasteur University</h3>

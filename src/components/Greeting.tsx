@@ -30,13 +30,13 @@ export default function Greeting() {
     },
   };
   return (
-    <div className="grid grid-cols-4 gap-5 relative mt-16">
+    <div className="grid grid-cols-4 gap-5 relative md:mt-16 mt-12">
       <motion.h1
-        className="font-bold text-8xl col-span-3 flex justify-baseline items-center z-10"
+        className="font-bold md:text-8xl text-6xl md:col-span-3 col-span-4 flex justify-baseline items-center z-10"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{once: true}}
+        viewport={{ once: true }}
       >
         {"Hi, I'm Émine".split("").map((char, index) => (
           <motion.span
@@ -52,7 +52,7 @@ export default function Greeting() {
         ))}
       </motion.h1>
       <motion.span
-        className="-rotate-3 text-[160px] origin-bottom-right unselectable"
+        className="-rotate-3 text-[160px] origin-bottom-right unselectable hidden md:inline"
         animate={{ rotate: ["-3deg", "6deg", "-3deg"] }}
         transition={{
           rotate: { duration: 1, repeat: Infinity, ease: "easeInOut" },
@@ -62,13 +62,18 @@ export default function Greeting() {
       >
         👋
       </motion.span>
-      <img
+      <motion.img
         src={flower}
         alt="flower"
-        className="absolute w-40 -left-24 -top-6 animate-spin unselectable"
-        style={{
-          animationDuration: "12s",
+        initial={{ scale: 0.3 }}
+        animate={{ scale: 1, rotate: ["0deg", "360deg"] }}
+        transition={{
+          rotate: { repeat: Infinity, duration: 8, repeatType: "loop", ease: "linear" },
         }}
+        className="absolute w-40 -left-24 -top-6 unselectable"
+        // style={{
+        //   animationDuration: "12s",
+        // }}
       />
     </div>
   );
